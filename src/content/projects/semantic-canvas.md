@@ -250,7 +250,7 @@ The system does *pure projection* — no trained mapping. Every image's position
 - **Thesis proposal presentation** — `W:\CMU_Academics\2025 Fall\Thesis Demo\Proposal Final Presentation 1204.mp4` (103 MB, 2025-12-03)
 - **MSCD thesis** — defended and completed (May 2026)
 - **SIGRADI 2026 abstract** submitted
-- **CHI 2027 paper** — in development (full-paper adaptation, "Designing with Latent Space")
+- **CHI 2027 paper** — submitted ("Designing with Latent Space", #7191), not accepted Nov 2026; revising toward DIS 2027 / Design Studies
 - **Pre-Thesis II progression** — 29 PDFs (A1–A11) in `W:\CMU_Academics\2025 Fall\MSCD Pre-thesis II\`
 
 ## Config + env

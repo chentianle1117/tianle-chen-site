@@ -31,7 +31,7 @@ try {
 }
 
 // Canonical from W:\SecondBrain\Career\Resumes\ + vault _Facts.
-// Updated 2026-07: HILOS is now full-time (started 2026-06-08); MSCD graduated May 2026.
+// Updated 2026-12: HILOS full-time since 2026-06-08; CHI 2027 #7191 not accepted; contact moved to personal Gmail.
 const experience: { date: string; line: string }[] = [
   { date: "2026-Jun —", line: "HILOS Studio · AI/ML Engineer (full-time) · Portland, OR" },
   { date: "2025-May → 2026-May", line: "HILOS Studio · Machine Learning Graduate Fellow · Portland, OR" },
@@ -46,7 +46,6 @@ const education: { date: string; line: string }[] = [
 ];
 
 const recognition: { date: string; line: string }[] = [
-  { date: "2027", line: "CHI 2027 · full paper in development — “Designing with Latent Space”" },
   { date: "2026", line: "SIGRADI 2026 · abstract submitted (thesis on AI-augmented design)" },
   { date: "2024", line: "IASS 2024 Symposium · Segmental Ceramic Hollow Structures (Castellon)" },
   { date: "2024", line: "Margaret Everson-Fossi Traveling Fellowship · Rice Architecture" },
@@ -98,10 +97,10 @@ const recognition: { date: string; line: string }[] = [
           />
         )}
         <p style="color: rgb(var(--text-secondary)); font-size: var(--step-1); line-height: 1.65;">
-          David Chen <span style="font-size: 0.92em; opacity: 0.75;">(陳天樂)</span> is a computational designer and AI/ML engineer working at the seam of generative AI and design tooling — where computer vision, latent spaces, and interfaces for designers meet. He <strong>currently works as an AI/ML Engineer at HILOS Studio</strong> in Portland, OR, building and shipping production computer-vision and ML systems for generative design tooling — a role he stepped into full-time in June 2026 after a year as the studio's machine-learning graduate fellow. His path runs from architecture through computational design into machine learning: trained as an architect at Rice University, he moved into parametric design and digital fabrication, then into AI — a trajectory he completed with an <strong>MSCD at Carnegie Mellon</strong>.
+          David Chen <span style="font-size: 0.92em; opacity: 0.75;">(陳天樂)</span> is a computational designer and AI/ML engineer working at the seam of generative AI and design tooling — where computer vision, latent spaces, and interfaces for designers meet. He <strong>currently works as an AI/ML Engineer at HILOS Studio</strong> in Portland, OR, where he owns an AI design assistant for footwear designers — setting its direction and decisions, owning its backend and architecture, and building the first prototype for each milestone — and owns agent behaviour for a 3D design studio, defining each milestone as a prototype built from user stories. His team works to a discipline he helped set: “Done means proved, not merged” — an eval gate on behaviour, no claim without a pointer, proof as a commit status. He stepped into the role full-time in June 2026 after a year as the studio's machine-learning graduate fellow. His path runs from architecture through computational design into machine learning: trained as an architect at Rice University, he moved into parametric design and digital fabrication, then into AI — a trajectory he completed with an <strong>MSCD at Carnegie Mellon</strong>.
         </p>
         <p style="color: rgb(var(--text-secondary)); font-size: var(--step-1); line-height: 1.65; margin-top: 1rem;">
-          His MSCD thesis, <em>Semantic Canvas</em>, is an interactive latent-space interface for AI-augmented footwear design — a working tool arguing that design software should make AI <em>legible</em> to the designer rather than merely capable. <strong>Completed in May 2026</strong>, it is being adapted into a <strong>CHI 2027</strong> paper, with an abstract at <strong>SIGRADI 2026</strong>. Earlier research on fiber-based pavilions and ceramic hollow columns was published at <strong>IASS 2024</strong>.
+          His MSCD thesis, <em>Semantic Canvas</em>, is an interactive latent-space interface for AI-augmented footwear design — a working tool arguing that design software should make AI <em>legible</em> to the designer rather than merely capable. <strong>Completed in May 2026</strong>, it was submitted as a <strong>CHI 2027</strong> paper (“Designing with Latent Space”, #7191) and not accepted; he is revising the work toward <strong>DIS 2027 / Design Studies</strong> instead. Earlier research on fiber-based pavilions and ceramic hollow columns was published at <strong>IASS 2024</strong>.
         </p>
         <div class="md:clear-right"></div>
       </section>
@@ -113,12 +112,12 @@ const recognition: { date: string; line: string }[] = [
     <SectionBreak number="01" label="NOW" />
     <article class="container-reading pb-12 md:pb-16">
       <section data-reveal>
-        <p class="mono-label mb-4">NOW · 2026-07</p>
+        <p class="mono-label mb-4">NOW · 2026-12</p>
         {nowBody ? (
           <div class="prose-custom" set:html={nowBody}></div>
         ) : (
           <p style="color: rgb(var(--text-secondary)); line-height: 1.65;">
-            AI/ML Engineer at HILOS Studio in Portland, building production computer-vision and ML systems for generative design tooling — CV pipelines, model serving, and agentic interfaces. On the side, adapting the completed Semantic Canvas thesis into a CHI 2027 paper and tinkering with small tools (an interactive travel map, a latent-space portfolio, second-brain automation).
+            AI/ML Engineer at HILOS Studio in Portland — system owner for an AI design assistant for footwear designers, and agent-behaviour owner for a 3D design studio. Currently prototyping the agent-led, experimental direction for the 3D studio, with an eval-gate discipline: done means proved, not merged. On the side, revising the Semantic Canvas thesis toward its next venue, and keeping a small public agentic demo (Job Search Copilot) running.
           </p>
         )}
       </section>
@@ -209,11 +208,11 @@ const recognition: { date: string; line: string }[] = [
             <button
               type="button"
               data-copy-email
-              data-email="davidch2@andrew.cmu.edu"
+              data-email="tianlechen0324@gmail.com"
               class="inline-flex items-center gap-2 w-fit"
               style="color: rgb(var(--text-primary)); background: transparent; border: 0; padding: 0; cursor: pointer; transition: color 200ms ease;"
             >
-              <span>davidch2@andrew.cmu.edu</span>
+              <span>tianlechen0324@gmail.com</span>
               <i class="ph ph-copy" aria-hidden="true" data-copy-icon style="color: rgb(var(--text-mono));"></i>
               <span class="sr-only" data-copy-status>Click to copy</span>
             </button>
@@ -240,7 +239,7 @@ const recognition: { date: string; line: string }[] = [
           <i class="ph ph-arrow-down" aria-hidden="true"></i>
           <span>Download CV (PDF)</span>
         </a>
-        <p class="mono-label mt-3">LAST UPDATED 2026-07</p>
+        <p class="mono-label mt-3">LAST UPDATED 2026-12</p>
       </section>
     </article>
   </section>
