@@ -209,6 +209,13 @@ const yearsSorted = [...years].sort((a, b) => b - a);
 </script>
 
 <style>
+  .filter-chips {
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+  .filter-chips::-webkit-scrollbar {
+    display: none;
+  }
   .filter-chips button {
     white-space: nowrap;
     flex-shrink: 0;
