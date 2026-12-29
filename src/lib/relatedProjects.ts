@@ -48,7 +48,7 @@ export function resolveBySlugs(slugs: string[], all: Project[]): Project[] {
         cleaned.endsWith(((p as any).slug ?? p.data.slug)) ||
         cleaned.includes(((p as any).slug ?? p.data.slug))
     );
-    if (found && !out.find((o) => o.data.slug === found.data.slug)) {
+    if (found && !out.includes(found)) {
       out.push(found);
     }
   }

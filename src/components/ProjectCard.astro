@@ -58,6 +58,8 @@ const heroImg = heroExplicitlyNull
 const heroIsImage = heroImg && !/\.(pdf|mp4|mov|webm)$/i.test(heroImg);
 const heroExists = heroIsImage && publicFileExists(heroImg);
 const gifExists = gifHero && publicFileExists(gifHero);
+// Wide diagrams lose both ends when cropped to 4/3, so show them whole.
+const isDiagram = /\/architecture\.svg$/i.test(heroImg ?? "");
 const videoExists = localVideo && publicFileExists(localVideo);
 
 const copy = cardCopyFor(slug);
@@ -108,7 +110,7 @@ const tagPills: string[] = getTagsForProject(data);
         loading={eager ? "eager" : "lazy"}
         decoding="async"
         transition:name={`hero-${slug}`}
-        class="absolute inset-0 w-full h-full object-cover transition-all duration-420 ease-out-soft group-hover:scale-[1.02] group-hover:brightness-[1.05]"
+        class:list={["absolute inset-0 w-full h-full transition-all duration-420 ease-out-soft group-hover:scale-[1.02] group-hover:brightness-[1.05]", isDiagram ? "object-contain p-3" : "object-cover"]}
       />
     ) : (
       <div transition:name={`hero-${slug}`} class="absolute inset-0">
