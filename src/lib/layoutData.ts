@@ -103,7 +103,6 @@ export async function loadLayoutData(): Promise<LayoutDataBundle> {
     // The data file can lag behind the site. Projects without card copy have no
     // public page, so leave them off the map instead of linking to a 404.
     embeddings.projects = embeddings.projects.filter((p) => cardCopyFor(p.slug));
-    embeddings.count = embeddings.projects.length;
     return { embeddings, layouts, media };
   } catch (err) {
     if (err instanceof LayoutDataError) throw err;
