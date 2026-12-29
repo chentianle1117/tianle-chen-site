@@ -111,7 +111,7 @@ Design exploration is fundamentally about moving through a *space of possibiliti
   <iframe src="/apps/semantic-canvas/" title="Semantic Canvas — live client-side demo" loading="lazy"></iframe>
 </figure>
 
-Research frame: CMU MSCD thesis, 2025–2026, on AI-augmented footwear design — how generative AI should show up in an expert design workflow. The tool is both the research instrument and the thesis artifact, with the multi-user study conducted across Fall 2025 and Spring 2026. Solo engineering, design, and study execution: ~4,800+ LOC backend plus the full React frontend. Pairs with Live AI Feedback (same observational-AI pattern at smaller scale) and feeds the thesis writeup at thesis flagship.
+Research frame: CMU MSCD thesis, 2025–2026, on AI-augmented footwear design — how generative AI should show up in an expert design workflow. The tool is both the research instrument and the thesis artifact, with two user studies conducted between February and April 2026. Solo engineering, design, and study execution: ~4,800+ LOC backend plus the full React frontend. Pairs with Live AI Feedback (same observational-AI pattern at smaller scale) and feeds the thesis writeup at thesis flagship.
 
 ## Features
 
