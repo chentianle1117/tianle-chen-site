@@ -38,6 +38,7 @@ import {
   type ThesisAxisPreset,
 } from "../../lib/layoutData";
 import { projectThesisToLayout } from "../../lib/projectThesis";
+import { cardCopyFor } from "../../lib/cardCopy";
 import { useNavStore, type LayoutKey } from "../../lib/nav-store";
 import { prefersReducedMotion } from "../../lib/detectWebGL";
 
@@ -1110,14 +1111,14 @@ function colorForProject(p: ProjectEmbedding): string {
 // short enough to render single-line at ~180px tile width.
 const SHORT_TITLES: Record<string, string> = {
   "3t3d-vit-2d-to-3d": "ViT Floorplan → 3D",
-  "l43d-cad-mllm": "Multimodal CAD LLM",
+  "l43d-cad-mllm": "CAD Autocomplete",
   "semantic-canvas": "Semantic Canvas",
   "spectral-facades": "Diffusion Facades",
   "s25-team-26-paper-viz": "Paper Citation Viz",
   "skill-bridge-datavis": "Skill-Bridge Dashboard",
   "synthetic-texture-deterioration": "Texture Decay Tool",
   "design-the-ambience": "Diffusion Installation",
-  "wire-bending": "Wire-bending Robotics",
+  "wire-bending": "Wire Bending",
   "aurora-citadel-gen-game": "Procedural Game (UE5)",
   "a-game-of-deterioration": "Time-Reversal Game",
   "fiber-based-pavilion": "Fiber Pavilion (IASS)",
@@ -1342,8 +1343,9 @@ function Sprite({
   // summary doesn't overflow into the Open-project button.
   const CARD_MIN_HEIGHT_PX = 320;
   const IMAGE_COL_WIDTH = 220;
-  const summary = (project as ProjectEmbedding & { summary?: string | null })
-    .summary;
+  const summary =
+    cardCopyFor(project.slug)?.line ??
+    (project as ProjectEmbedding & { summary?: string | null }).summary;
 
   return (
     <div

@@ -18,15 +18,13 @@ external_apis:
 - fal.ai nano-banana-2
 - Jina AI
 - Google Gemini
-github: chentianle1117/Semantic_Canvas
-github_url: https://github.com/chentianle1117/Semantic_Canvas
+github: null
 gif_hero: /assets/semantic-canvas/live-demo.gif
 hero_image: /assets/semantic-canvas/semantic-canvas-ui.png
 images:
 - /assets/semantic-canvas/p3-stage2-session2-composite.png
 - /assets/semantic-canvas/stage1-vs-stage2-comparison.png
 - /assets/semantic-canvas/session-summary.png
-- /assets/semantic-canvas/ui-screenshot.png
 - /assets/semantic-canvas/lineage-view-ui.png
 - /assets/semantic-canvas/p2-journey.png
 - /assets/semantic-canvas/p3-stage2-session1-composite.png
@@ -113,7 +111,7 @@ Design exploration is fundamentally about moving through a *space of possibiliti
   <iframe src="/apps/semantic-canvas/" title="Semantic Canvas — live client-side demo" loading="lazy"></iframe>
 </figure>
 
-Research frame: CMU MSCD thesis, 2025–2026, on AI-augmented footwear design — how generative AI should show up in an expert design workflow. The tool is both the research instrument and the thesis artifact, with the multi-user study conducted across Fall 2025 and Spring 2026. Solo engineering, design, and study execution: ~4,800+ LOC backend plus the full React frontend. Pairs with [[2025-Spring--live-ai-feedback-design-assistant|Live AI Feedback]] (same observational-AI pattern at smaller scale) and feeds the thesis writeup at [[2025-2026--thesis-flagship]].
+Research frame: CMU MSCD thesis, 2025–2026, on AI-augmented footwear design — how generative AI should show up in an expert design workflow. The tool is both the research instrument and the thesis artifact, with the multi-user study conducted across Fall 2025 and Spring 2026. Solo engineering, design, and study execution: ~4,800+ LOC backend plus the full React frontend. Pairs with Live AI Feedback (same observational-AI pattern at smaller scale) and feeds the thesis writeup at thesis flagship.
 
 ## Features
 
@@ -247,11 +245,9 @@ The system does *pure projection* — no trained mapping. Every image's position
 - **Public GitHub repo** — [chentianle1117/Semantic_Canvas](https://github.com/chentianle1117/Semantic_Canvas)
 - **Full README** (10.9 KB) — deployment docs + usage
 - **Production deployment** on Railway (live URL — check Railway dashboard)
-- **Thesis proposal presentation** — `W:\CMU_Academics\2025 Fall\Thesis Demo\Proposal Final Presentation 1204.mp4` (103 MB, 2025-12-03)
 - **MSCD thesis** — defended and completed (May 2026)
 - **SIGRADI 2026 abstract** submitted
 - **CHI 2027 paper** — submitted ("Designing with Latent Space", #7191), not accepted Nov 2026; revising toward DIS 2027 / Design Studies
-- **Pre-Thesis II progression** — 29 PDFs (A1–A11) in `W:\CMU_Academics\2025 Fall\MSCD Pre-thesis II\`
 
 ## Config + env
 
@@ -294,14 +290,3 @@ Required env vars: `FAL_KEY`, `JINA_API_KEY` (free at [jina.ai](https://jina.ai)
 - **Live deployment** — Railway (URL in Railway dashboard; add here when confirmed)
 - [Jina CLIP v2](https://jina.ai) — embedding model
 - [fal.ai](https://fal.ai) — generation API
-- Local path: `W:\CMU_Academics\2025 Fall\Thesis\Semantic_Canvas\`
-- Alt local path: `W:\CMU_Academics\2025 Fall\Thesis Demo\Zappos50K_semantic_explorer\` (same repo, second checkout with Zappos data)
-
-## Related cards
-
-- [[2025-2026--thesis-flagship]] — the academic argument this tool serves
-- [[2025-Spring--live-ai-feedback-design-assistant]] — earlier single-user AI-observer prototype that evolved into the Gemini-agent pattern here
-
----
-
-*Card built 2026-04-23 from Semantic_Canvas public README + Explore agent scan of `W:\CMU_Academics\2025 Fall\Thesis\` and `Thesis Demo\Zappos50K_semantic_explorer\`. Add Railway live URL + thesis advisor name when confirmed.*

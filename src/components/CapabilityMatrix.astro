@@ -29,7 +29,7 @@ interface LaneItem {
   isPrimary: boolean;
 }
 
-const MAX_CHIPS = 8;
+const MAX_CHIPS = 24;
 
 const lanes = METHODS.map((m) => {
   const items: LaneItem[] = [];
@@ -69,15 +69,12 @@ const lanes = METHODS.map((m) => {
 <section class="cap-matrix zone-base" style="border-top: 1px solid rgb(var(--surface-border));">
   <div class="container-wide py-10 md:py-14">
     <p class="mono-label mb-3" style="color: rgb(var(--accent-rgb));">
-      METHOD DEPTH
+      BY METHOD
     </p>
-    <h2 class="cap-title">From model training to interface craft.</h2>
+    <h2 class="cap-title">The same work, by technique.</h2>
     <p class="cap-dek">
-      A second axis over the same work — not <em>where</em> a project lives but
-      <strong>what kind of technique</strong> it is. Top to bottom: building and
-      adapting model weights, then working in latent space, orchestrating agents,
-      running models at inference, and finally pure interface and geometry craft.
-      Tags are evidence-based; a
+      From training and adapting models, through latent space, agents and
+      real-time vision, to interaction and geometry. A
       <span class="cap-legend-inline"><span class="cap-legend-dot cap-legend-dot--sec"></span>hollow marker</span>
       is a secondary method.
     </p>

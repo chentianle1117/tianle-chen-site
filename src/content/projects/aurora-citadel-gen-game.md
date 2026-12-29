@@ -156,9 +156,4 @@ Ten-plus GB of UE5 binaries plus a 323 MB video exceeds any reasonable git repo;
 
 - [WFCPlugin — Bohdon Sayre](https://github.com/bohdon/WFCPlugin) — the UE5 Wave Function Collapse plugin used (v5.4)
 - [Wave Function Collapse — mxgmn](https://github.com/mxgmn/WaveFunctionCollapse) — the original algorithm the plugin implements
-- Readings: `/assets/aurora-citadel-gen-game/Served and Servant Spaces.pdf` (Lethbridge, *The Architectural Review*, 2013) · `/assets/aurora-citadel-gen-game/The_Shadow_of_Information.pdf` (Perspecta 53, Yale, 2020)
-- Local project: `W:\CMU_Academics\2025 Spring\62706 Gen Game\` (Aurora Citadel build + Final_Submission_Citadel)
-
-## Related cards
-
-An outlier in the portfolio — game / procedural rather than AI-tooling — which is the point: it shows the same systems-thinking (author the generator, not the artifact) applied to a game engine.
+- Readings: Lethbridge, *Served and Servant Spaces* (The Architectural Review, 2013) · *The Shadow of Information* (Perspecta 53, Yale, 2020)

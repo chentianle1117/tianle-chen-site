@@ -74,8 +74,8 @@ This was 51-799 Graduate Design Independent Study, Spring 2025, continuing upstr
 | Repo | Role |
 |---|---|
 | [`GatiAher/live_ai_feedack_react_electron`](https://github.com/GatiAher/live_ai_feedack_react_electron) | Upstream — Gati's original |
-| [`Design-Copilot/live_ai_feedack_react_electron`](https://github.com/Design-Copilot/live_ai_feedack_react_electron) | Active team fork (the version described here) |
-| [`chentianle1117/AI_Feedback_demo`](https://github.com/chentianle1117/AI_Feedback_demo) | David's earlier demo prototype |
+| `Design-Copilot/live_ai_feedack_react_electron` | Active team fork, not public (the version described here) |
+| `chentianle1117/AI_Feedback_demo` | My earlier demo, not public |
 
 ## Architecture
 
@@ -162,18 +162,8 @@ I extended the Design-Copilot fork during my Independent Study. My work concentr
 
 ## Relationship to thesis
 
-This is the **earliest working prototype** of a design philosophy I carried into my thesis: AI as a bounded observer, not a delegated actor. Here the model reads the screen, asks, and critiques — but it never edits the design for you; the closest it gets to acting is pinning a comment. That same restraint — the AI surfaces insight and leaves the decisions with the designer — became the Gemini observer in [[2025-Fall--semantic-canvas-thesis-tool|Semantic Canvas]]. Live AI Feedback is where the pattern was first tested against a live, real-time signal.
+This is the **earliest working prototype** of a design philosophy I carried into my thesis: AI as a bounded observer, not a delegated actor. Here the model reads the screen, asks, and critiques — but it never edits the design for you; the closest it gets to acting is pinning a comment. That same restraint — the AI surfaces insight and leaves the decisions with the designer — became the Gemini observer in Semantic Canvas. Live AI Feedback is where the pattern was first tested against a live, real-time signal.
 
 ## Links
 
-- **[Design-Copilot fork (active)](https://github.com/Design-Copilot/live_ai_feedack_react_electron)**
 - [Gati Aher upstream](https://github.com/GatiAher/live_ai_feedack_react_electron)
-- [David's earlier demo](https://github.com/chentianle1117/AI_Feedback_demo)
-
-## Related cards
-
-- [[2025-Fall--semantic-canvas-thesis-tool]] — the mature version of the bounded-observer pattern
-
----
-
-*Card rebuilt 2026-07-03 from the Design-Copilot source (App.tsx, promptLibrary.ts, the live client, and the README's prompt-flow chart). No representative screenshot of the running app exists in the source folder, so the placeholder cover stands.*

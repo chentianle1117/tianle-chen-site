@@ -3,6 +3,7 @@ import type { CollectionEntry } from "astro:content";
 import PlaceholderHero from "./PlaceholderHero.astro";
 import MethodBadge from "./MethodBadge.astro";
 import { getTagsForProject } from "../lib/categories";
+import { cardCopyFor } from "../lib/cardCopy";
 import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -31,10 +32,18 @@ const aspect = "aspect-[4/3]";
 
 // Media resolution: gif_hero > video (local mp4) > hero_image > placeholder
 // gif_hero renders as <img> (browsers loop GIFs natively)
-const gifHero: string | undefined = dataAny.gif_hero;
+// If /assets/<slug>/card.mp4 or card.jpg exists it wins: those are light copies
+// of the same hero (the original GIFs run to 15 MB each).
+const slug = (project as any).slug ?? data.slug ?? project.id?.replace(/\.md$/, "");
+const cardVideo = `/assets/${slug}/card.mp4`;
+const cardStill = `/assets/${slug}/card.jpg`;
+const hasCardVideo = publicFileExists(cardVideo);
+const hasCardStill = publicFileExists(cardStill);
+const gifHero: string | undefined = hasCardVideo ? undefined : dataAny.gif_hero;
 const rawVideo: string | undefined = dataAny.video;
-const localVideo: string | undefined =
-  rawVideo && /\.(mp4|webm|mov)$/i.test(rawVideo) ? rawVideo : undefined;
+const localVideo: string | undefined = hasCardVideo
+  ? cardVideo
+  : rawVideo && /\.(mp4|webm|mov)$/i.test(rawVideo) ? rawVideo : undefined;
 
 // Round-5 Fix 1: when frontmatter explicitly sets `hero_image: null`, honor
 // the null and let the designed PlaceholderHero render. Do NOT fall through
@@ -43,19 +52,22 @@ const localVideo: string | undefined =
 const heroExplicitlyNull = data.hero_image === null;
 const heroImg = heroExplicitlyNull
   ? null
-  : (data.hero_image || (data.images && data.images[0]) || null);
+  : hasCardStill
+    ? cardStill
+    : (data.hero_image || (data.images && data.images[0]) || null);
 const heroIsImage = heroImg && !/\.(pdf|mp4|mov|webm)$/i.test(heroImg);
 const heroExists = heroIsImage && publicFileExists(heroImg);
 const gifExists = gifHero && publicFileExists(gifHero);
 const videoExists = localVideo && publicFileExists(localVideo);
 
-const slug = (project as any).slug ?? data.slug ?? project.id?.replace(/\.md$/, "");
-const yearLabel = data.year ? String(data.year) : "";
+const copy = cardCopyFor(slug);
+const yearLabel = copy?.years ?? (data.year ? String(data.year) : "");
 // Round-6: every card's metadata row is YEAR · CONTEXT — same shape across
-// /work and /architecture. CONTEXT is course_code (CMU coursework) →
-// institution (architecture studios) → first category (fallback).
+// /work and /architecture. CONTEXT is the credit from cardCopy (who made it)
+// → institution → first category (fallback). Course codes stay on the project
+// page; they mean nothing to someone scanning the grid.
 const contextBit =
-  (data.course_code && String(data.course_code)) ||
+  copy?.credit ||
   (dataAny.institution && String(dataAny.institution)) ||
   (data.categories && data.categories[0]) ||
   "";
@@ -117,7 +129,8 @@ const tagPills: string[] = getTagsForProject(data);
     {/* Round-6 unified metadata layout (every card, every page):
           row 1: TAG pills — type identification
           row 2: title — display serif
-          row 3: YEAR · CONTEXT — mono kicker (muted) */}
+          row 3: one or two plain sentences on what it is
+          row 4: YEAR · CONTEXT — mono kicker (muted) */}
     <MethodBadge slug={slug} variant="card" />
     {tagPills.length > 0 && (
       <div class="flex flex-wrap" style="gap: 6px;">
@@ -132,6 +145,11 @@ const tagPills: string[] = getTagsForProject(data);
     >
       {data.title}
     </h3>
+    {copy?.line && (
+      <p style="color: rgb(var(--text-secondary)); font-size: var(--step-0); line-height: 1.5;">
+        {copy.line}
+      </p>
+    )}
     {monoBits.length > 0 && (
       <div class="mono-label flex items-center gap-2 mt-auto pt-1" style="color: rgb(var(--text-muted));">
         {monoBits.map((bit, i) => (

@@ -9353,7 +9353,7 @@
     },
     {
       "slug": "l43d-cad-mllm",
-      "title": "CAD-MLLM: Unifying Multimodality-Conditioned CAD Generation with MLLM",
+      "title": "CAD Autocomplete: Extending CAD-MLLM",
       "year": 2025,
       "categories": [
         "ML",
@@ -25716,7 +25716,7 @@
       ],
       "priority": "flagship",
       "placeholder": false,
-      "summary": "An interactive dashboard that visualizes cross-disciplinary tech and design job-market data — skill demands, salary trends, geographic distributions. Built with Svelte + D3, scraping live job postings. Empowers career-changers to see where their existing skills meet real demand.",
+      "summary": "An interactive dashboard that visualizes cross-disciplinary tech and design job-market data — skill demands, salary trends, geographic distributions. Built with Svelte + D3, over 4,725 job postings from 2023. Empowers career-changers to see where their existing skills meet real demand.",
       "embedding": [
         0.007779372856020927,
         0.014784121885895729,

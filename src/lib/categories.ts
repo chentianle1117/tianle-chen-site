@@ -171,9 +171,9 @@ export interface MethodDef {
 export const METHODS: MethodDef[] = [
   {
     key: "from-scratch",
-    label: "From-scratch training",
-    chip: "FROM-SCRATCH",
-    blurb: "Designed and trained a model's weights from the ground up.",
+    label: "Model training",
+    chip: "MODEL TRAINING",
+    blurb: "Trained new model layers on our own dataset.",
     tier: "ml",
   },
   {
@@ -208,7 +208,7 @@ export const METHODS: MethodDef[] = [
     key: "interface",
     label: "Interface / interaction",
     chip: "INTERFACE",
-    blurb: "Interaction, dataviz, geometry and design craft — little to no ML.",
+    blurb: "Interaction, data visualization, geometry and design.",
     tier: "craft",
   },
 ];
@@ -227,7 +227,8 @@ export function methodMeta(key: MethodKey): MethodDef {
 // confidence calls are flagged there for the owner to confirm.
 export const PROJECT_METHODS: Record<string, MethodKey[]> = {
   // ── flagship ML systems ───────────────────────────────────────
-  // trained a custom transformer decoder from scratch; stage-2 unfreezes
+  // team trained a custom transformer decoder from scratch (David: dataset,
+  // evaluation, writeup); stage-2 unfreezes
   // + fine-tunes the DINOv2 encoder with differentiated LRs.
   "3t3d-vit-2d-to-3d": ["from-scratch", "fine-tuning"],
   // LoRA-fine-tuned Qwen2.5-7B; trainable multimodal projections align

@@ -105,8 +105,3 @@ The workflow runs across three phases — **Urban Contextual Analysis → Site Q
 ## Links
 
 - [Notion page](https://www.notion.so/chentianle1117/Generative-Urbanism-16933d12d95a813d846efbe36700cd75)
-
-## Related cards
-
-- [[2021-2024-Rice--fiber-based-pavilion]] — parallel Rice parametric research (published at IASS 2024)
-- [[2021-2024-Rice--membrane-form-finding]] — Rice parametric studio work

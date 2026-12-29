@@ -209,7 +209,6 @@ Despite its strengths, the project faced several technical constraints that limi
 - [YouTube — iteration 2 (urban plan)](https://youtu.be/rtAv9rF6Qvg)
 - [StreamDiffusion (dependency)](https://github.com/cumulo-autumn/StreamDiffusion)
 - [MediaPipe-TouchDesigner (dependency)](https://github.com/torinmb/mediapipe-touchdesigner)
-- Local: `W:\CMU_Academics\Fall 2024 CMU\Mapping and TouchDesigner\Final Project\Final Project\`
 
 ## References
 
@@ -218,7 +217,3 @@ Despite its strengths, the project faced several technical constraints that limi
 - Goodman, Nelson. *Ways of Worldmaking.* Hackett Publishing Company, 1978.
 - Pask, Gordon. *Conversation Theory: Applications in Education and Epistemology.* Elsevier, 1976.
 - Suchman, Lucy. *Human-Machine Reconfigurations: Plans and Situated Actions.* 2nd ed., Cambridge University Press, 2007.
-
-## Related cards
-
-- [[spectral-facades]] — same team + course, earlier assignment that introduced the gesture-to-diffusion approach before this final project scaled it into full ambient projection

@@ -61,6 +61,16 @@ const uiCandidates = [
   "/assets/semantic-canvas/generate-from-references-ui.png",
 ];
 const uiImages = uiCandidates.filter(publicFileExists);
+const UI_CAPTIONS: Record<string, string> = {
+  "/assets/semantic-canvas/semantic-canvas-ui.png": "The canvas, with shoes placed by meaning",
+  "/assets/semantic-canvas/axis-tuning-ui.png": "Tuning an axis with example shoes",
+  "/assets/semantic-canvas/analyse-reference-ai-ui.png": "Reading a reference image",
+  "/assets/semantic-canvas/ghost-node-agent-ui.png": "Suggested next ideas from the agent",
+  "/assets/semantic-canvas/lineage-view-ui.png": "Lineage view: which shoe came from which",
+  "/assets/semantic-canvas/axis-suggestion-agent-ui.png": "Axis suggestions from the agent",
+  "/assets/semantic-canvas/generate-from-text-ui.png": "Generating from text",
+  "/assets/semantic-canvas/generate-from-references-ui.png": "Generating from reference shoes",
+};
 
 // Output gallery — REMOVED 2026-07: the four "output-*" files are not
 // generated footwear at all. output-nano-generated-shoe.png is a grid of raw
@@ -137,8 +147,7 @@ const stageImages = stageCandidates.filter(publicFileExists);
           <p style="color: rgb(var(--text-secondary)); line-height: 1.65;">
             Try it first — no sign-up, runs entirely in your browser. Pick two semantic axes and
             watch a shoe set reposition by meaning, or switch to the <strong>Design Lineage</strong>
-            tab. The embedded app's top bar is clipped so the portfolio chrome doesn't bleed in; open
-            it in a new tab for the full experience.
+            tab. Open it in a new tab for the full experience.
           </p>
         </div>
         <div class="iframe-mask relative w-full" style="overflow: hidden; height: 720px; border: 1px solid rgb(var(--surface-border)); border-radius: 6px; background: rgb(var(--surface-1-rgb));">
@@ -170,7 +179,7 @@ const stageImages = stageCandidates.filter(publicFileExists);
       <div>
         <p class="mono-label mb-3">CONTRIBUTION</p>
         <p style="color: rgb(var(--text-secondary)); line-height: 1.65;">
-          A latent-space instrument that externalizes the designer's mental categories so they can be inspected, argued with, and shared. Validated through a multi-participant study conducted across Fall 2025 and Spring 2026.
+          A latent-space instrument that externalizes the designer's mental categories so they can be inspected, argued with, and shared. Five footwear professionals worked with it across Fall 2025 and Spring 2026.
         </p>
       </div>
     </div>
@@ -201,7 +210,8 @@ const stageImages = stageCandidates.filter(publicFileExists);
             class="m-0 overflow-hidden"
             style="border: 1px solid rgb(var(--surface-border)); border-radius: 6px; background: rgb(var(--surface-1-rgb));"
           >
-            <img src={src} alt="Semantic Canvas interface" loading="lazy" decoding="async" class="w-full h-auto block" />
+            <img src={src} alt={UI_CAPTIONS[src] ?? "Semantic Canvas interface"} loading="lazy" decoding="async" class="w-full h-auto block" />
+            {UI_CAPTIONS[src] && <figcaption class="mono-label px-4 py-3">{UI_CAPTIONS[src]}</figcaption>}
           </figure>
         ))}
       </div>
@@ -293,11 +303,11 @@ const stageImages = stageCandidates.filter(publicFileExists);
 
   {/* ============ STUDY / PROCESS — zone-raised ============ */}
   <section class="zone-raised">
-    <SectionBreak number="05" label="THE STUDY" />
+    <SectionBreak number="04" label="THE STUDY" />
 
     <div class="container-reading prose-custom py-12 md:py-16">
     <p>
-      The thesis hypothesis — <em>that legible latent space improves designer creativity over a flat generative tool</em> — was tested with a multi-participant study conducted across Fall 2025 and Spring 2026. Each participant accessed a personal URL of the form <code>/?participant=Name</code>. The backend's <code>X-Participant-Id</code> header routes each request to an isolated <code>AppState</code> via FastAPI's <code>ContextVar</code> middleware.
+      The thesis asks <em>how a legible latent space changes the way designers explore, compared with a flat generative tool</em>. Five footwear professionals worked with it across Fall 2025 and Spring 2026. Each participant accessed a personal URL of the form <code>/?participant=Name</code>. The backend's <code>X-Participant-Id</code> header routes each request to an isolated <code>AppState</code> via FastAPI's <code>ContextVar</code> middleware.
     </p>
     <p>
       Every interaction is recorded as a JSONL line per participant — sessions, generations, selections, axis edits, feedback notepad entries. JSONL because it's append-only, line-by-line analyzable, and survives crashes. The notepad floats as a quick-note FAB so designers can leave qualitative breadcrumbs without breaking flow.
@@ -336,7 +346,7 @@ const stageImages = stageCandidates.filter(publicFileExists);
 
   {/* ============ META — zone-raised ============ */}
   <section class="zone-raised">
-    <SectionBreak number="06" label="META" />
+    <SectionBreak number="05" label="META" />
 
     <div class="container-reading py-12 md:py-16">
     <h2
@@ -346,10 +356,10 @@ const stageImages = stageCandidates.filter(publicFileExists);
       This website is a live demo of the method.
     </h2>
     <p class="mb-4" style="color: rgb(var(--text-secondary)); line-height: 1.65;">
-      The hero on the homepage is the same projection pipeline described above, applied to a different dataset: my own portfolio. Each project sits in semantic space along designer-typed axes. Drag the axes, retype the labels, and the projects rearrange. The method is the medium.
+      The hero on the homepage is the same projection pipeline described above, applied to a different dataset: my own portfolio. Each project sits in semantic space along a pair of named axes. Pick another pair and the projects rearrange. The method is the medium.
     </p>
     <p class="mb-8" style="color: rgb(var(--text-secondary)); line-height: 1.65;">
-      Switch on thesis mode at the top of the homepage hero, type your own axes, and watch every project reposition itself by meaning. It is the smallest possible version of Semantic Canvas — and it works on any image collection.
+      Open the homepage map, choose a different pair of axes, and watch every project move to its new place. To type your own words, try <a href="/latent-atlas">Latent Atlas</a>.
     </p>
     <a href="/" class="btn">See the live method on the homepage</a>
     </div>
@@ -357,7 +367,7 @@ const stageImages = stageCandidates.filter(publicFileExists);
 
   {/* ============ MORE — zone-base ============ */}
   <section class="zone-base">
-    <SectionBreak number="07" label="MORE" />
+    <SectionBreak number="06" label="MORE" />
 
     <div class="container-display pb-16 md:pb-24">
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
@@ -419,7 +429,7 @@ const stageImages = stageCandidates.filter(publicFileExists);
   {/* ============ PROPOSAL PRESENTATION (Dec 2025) — zone-raised ============ */}
   {proposalVideo && (
     <section class="zone-raised">
-      <SectionBreak number="08" label="PROPOSAL PRESENTATION (DEC 2025)" />
+      <SectionBreak number="07" label="PROPOSAL PRESENTATION (DEC 2025)" />
       <div class="container-display pb-12 md:pb-16">
         <div class="container-reading mx-0 px-0 mb-6" style="max-width: 72ch;">
           <p style="color: rgb(var(--text-secondary)); line-height: 1.65;">

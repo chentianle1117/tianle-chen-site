@@ -46,7 +46,7 @@ DIAGRAM_HINTS = (
 HERO_OVERRIDES: dict[str, dict] = {
     "semantic-canvas": {
         "hero_patterns": ["semantic-canvas-ui.png", "semantic_canvas_ui", "semantic-canvas-ui",
-                          "lineage-view-ui", "ui-screenshot.png"],
+                          "lineage-view-ui"],
         "video_proposal": "/assets/semantic-canvas/proposal-presentation.mp4",
     },
     "thesis-flagship": {

@@ -81,7 +81,7 @@ team:
 - Chia Hui Yen (audit)
 team_hierarchy: flat (no group leader)
 team_size: 3 active + 1 audit
-title: 'CAD-MLLM: Unifying Multimodality-Conditioned CAD Generation with MLLM'
+title: 'CAD Autocomplete: Extending CAD-MLLM'
 type: portfolio-project
 stats:
 - value: "197K"
@@ -90,8 +90,8 @@ stats:
   label: "data amplification"
 - value: "7B"
   label: "Qwen LoRA backbone"
-- value: "90%"
-  label: "STEP conversion (text)"
+- value: "45/50"
+  label: "valid CAD files, best setting (text only)"
 year: 2025
 ---
 
@@ -252,13 +252,13 @@ My work lives on the `autocomplete` and `autocomplete_2` branches and targets th
 
 ## Team and role
 
-Flat team, no group leader. Active members: David Chen, Karthick Raja BG, Yizhuo Di; Chia Hui Yen participated as an audit. The canonical repo lives on Yizhuo's GitHub (`veoery`); a personal fork preserves the project under my name. My scope was the autocompletion extension and its training/eval tooling.
+Flat team, no group leader. Active members: David Chen, Karthick Raja BG, Yizhuo Di; Chia Hui Yen participated as an audit. The main repo is on Yizhuo's GitHub (`veoery`). My scope was the autocompletion extension and its training/eval tooling.
 
 ## Links
 
 **Code**
 
-- [Personal fork: chentianle1117/CAD-MLLM-unofficial](https://github.com/chentianle1117/CAD-MLLM-unofficial) — primary portfolio link
+- [My fork: chentianle1117/CAD-MLLM-unofficial](https://github.com/chentianle1117/CAD-MLLM-unofficial)
 - [Upstream team repo: veoery/CMU16825_Final_project](https://github.com/veoery/CMU16825_Final_project)
 - Branches: [`autocomplete`](https://github.com/chentianle1117/CAD-MLLM-unofficial/tree/autocomplete) · [`autocomplete_2`](https://github.com/chentianle1117/CAD-MLLM-unofficial/tree/autocomplete_2)
 

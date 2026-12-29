@@ -84,9 +84,6 @@ const matrixProjects = allProjects.map((p) => ({
     </div>
   </section>
 
-  {/* Method-depth span — training → fine-tuning → embeddings → agentic → CV → interface */}
-  <CapabilityMatrix projects={matrixProjects} />
-
   <section class="zone-raised">
     <div class="container-wide py-8 md:py-12 pb-24 md:pb-32">
       {/* Round-6 Bug 3+4: uniform grid — every card same size, same aspect.
@@ -115,6 +112,9 @@ const matrixProjects = allProjects.map((p) => ({
       </div>
     </div>
   </section>
+
+  {/* Method index — after the projects, so the work itself comes first */}
+  <CapabilityMatrix projects={matrixProjects} />
   </div>
 </BaseLayout>
 

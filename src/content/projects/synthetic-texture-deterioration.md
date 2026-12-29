@@ -130,12 +130,3 @@ Solo work for 48-736 Master Independent Study, Fall 2024. Full progress report a
 
 - [GitHub repo: real-time-texture-analyzer](https://github.com/chentianle1117/real-time-texture-analyzer)
 - [Notion page](https://www.notion.so/chentianle1117/Synthetic-Tool-for-Visualizing-Texture-Deterioration-16933d12d95a81dfbb4ad317fa136701)
-- Local: `W:\CMU_Academics\Fall 2024 CMU\Independent Study\new-texture-analyzer\`
-- Progress report (in vault): `/assets/synthetic-texture-deterioration/progress-report.pdf`
-
-## Related cards
-
-Part of the Fall 2024 "deterioration" cluster — three different lenses on the same theme:
-
-- [[2024-Fall--a-game-of-deterioration]] — game-simulation lens
-- [[2024-Fall--spectral-facades]] — installation lens
