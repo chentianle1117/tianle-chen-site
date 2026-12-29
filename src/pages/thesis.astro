@@ -26,7 +26,7 @@ const thesis: any = await getEntry("projects", "semantic-canvas").catch(
   () => null,
 );
 const data: any = thesis?.data ?? {};
-const advisor = data.advisor && data.advisor !== "TBD (thesis advisor)" ? data.advisor : "Prof. Daniel Cardoso Llach";
+const advisor = data.advisor && data.advisor !== "TBD (thesis advisor)" ? data.advisor : "Prof. Daragh Byrne and Prof. Daniel Cardoso Llach";
 const githubUrl = data.github_url as string | undefined;
 const liveUrl = data.live_url as string | undefined;
 

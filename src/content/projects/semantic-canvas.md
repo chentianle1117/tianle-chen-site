@@ -1,6 +1,6 @@
 ---
 _hero_curated: true
-advisor: Prof. Daniel Cardoso Llach
+advisor: Prof. Daragh Byrne and Prof. Daniel Cardoso Llach
 architecture_pattern: BFF (Backend-For-Frontend, API keys server-side)
 artifacts:
 - /assets/semantic-canvas/ (demo thumbnails + view templates)
@@ -246,8 +246,6 @@ The system does *pure projection* — no trained mapping. Every image's position
 - **Full README** (10.9 KB) — deployment docs + usage
 - **Production deployment** on Railway (live URL — check Railway dashboard)
 - **MSCD thesis** — defended and completed (May 2026)
-- **SIGRADI 2026 abstract** submitted
-- **CHI 2027 paper** — submitted ("Designing with Latent Space", #7191), not accepted Nov 2026; revising toward DIS 2027 / Design Studies
 
 ## Config + env
 

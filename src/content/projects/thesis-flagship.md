@@ -49,14 +49,12 @@ tags:
 - footwear-design
 - clip
 - multi-user-study
-- sigradi-2026
 - zappos50k
 - computational-design
 title: 'MSCD Thesis — AI-Augmented Footwear Design: Tools, Agency, and the Shape of
   Designer-AI Collaboration'
 tool_artifact: '[[2025-Fall--semantic-canvas-thesis-tool]]'
 type: portfolio-project
-venue_target: SIGRADI 2026 (abstract submitted)
 video_proposal: /assets/thesis-flagship/proposal-presentation.mp4
 year: 2026
 ---
@@ -72,7 +70,7 @@ The work runs across the CMU MSCD (Master of Science in Computational Design) se
 - Spring 2025 — **Pre-Thesis I (48-715)**: territory mapping, game plan, annotated bibliography, gap analysis. 11 PDFs.
 - Fall 2025 — **Pre-Thesis II (48-716)**: research questions, reference models, A1–A11 progression, proposal draft (A11). **29 PDFs.**
 - Fall 2025 — **Thesis Demo (48-716 deliverable)**: proposal presentation delivered 2025-12-03 (103 MB video). Tool deployed on Railway.
-- Spring 2026 — **Thesis / Project (48-769, 36 units)**: refinement stage; user study executed; thesis body in overleaf; SIGRADI 2026 abstract submitted.
+- Spring 2026 — **Thesis / Project (48-769, 36 units)**: refinement stage; user study executed; thesis body in overleaf.
 
 ## The research artifact: Semantic Canvas
 
@@ -115,7 +113,6 @@ From `Thesis_Writeup/chapters/` and overleaf:
 
 ## Deliverables + venues
 
-- **SIGRADI 2026** — abstract submitted (see `Thesis_Material/sigradi2026_abstract.md`, 5.1 KB)
 - **Public research tool** — Semantic Canvas repo on GitHub, deployable to any Railway
 - **Thesis defense** — Spring 2026 (materials in `Thesis/post_thesis/`, `Thesis/presentation/`)
 - **Thesis proposal presentation** — 103 MB video, 2025-12-03
