@@ -158,8 +158,3 @@ Built for 48-652 Pixels Photons (Mapping & TouchDesigner), Fall 2024 — a proje
 
 - [Notion page](https://www.notion.so/chentianle1117/Spectral-Facades-16a33d12d95a800e8b5cfb0632519488)
 - [YouTube demo](https://youtu.be/EiQlJGqY754)
-- Local: `W:\CMU_Academics\Fall 2024 CMU\Mapping and TouchDesigner\Assignment 3 Projection Mapping\`
-
-## Related cards
-
-- [[2024-Fall--design-the-ambience]] — same team, same semester, same course — follow-up final project that extended the gesture-to-diffusion approach from a single screen into full ambient projection

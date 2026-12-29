@@ -64,10 +64,11 @@ stats:
   label: "pipeline stages, sketch to mesh"
 status: ready
 summary: Turns three orthographic architectural sketches (plan + elevations) into a
-  3D massing model at mean Chamfer Distance 0.200, competitive with a single-image
-  reconstruction baseline. A frozen DINOv2 encoder feeds a custom 6-layer transformer
+  3D massing model at an average error (Chamfer Distance) of 0.200 over
+  300 test models, ahead of one of the five models it was compared with. A frozen DINOv2 encoder feeds a custom 6-layer transformer
   decoder that predicts a triplane, meshed with Marching Cubes; trained on a self-built
-  dataset (SDXL → TripoSR → edge maps). First-author CMU 11-685 deep-learning final project.
+  dataset (SDXL → TripoSR → edge maps). Team of four, CMU 11-685;
+  I built the dataset and was first author on the writeup.
 tags:
 - vision-transformer
 - dinov2
@@ -97,7 +98,7 @@ year: 2025
 
 Designers think in sketches. Three orthographic napkin sketches — plan (top), elevation (front), and side — capture most of what a building wants to be. Existing 3D-synthesis models are built for object-centric domains (chairs, cars, ShapeNet categories) and struggle to hold the structural integrity and spatial coherence architecture needs. 3T3D asks whether a ViT-based, sketch-conditioned model can do better for buildings, and how you'd build one end to end when the training data doesn't exist yet.
 
-This was the 11-685 Introduction to Deep Learning final project (Spring 2025), a four-person team of CMU architecture/computational-design students. I am first author on the writeup. The same core trio reunited in Fall 2025 for the [[2025-Fall--l43d-cad-mllm|CAD-MLLM L43D project]] — 3T3D was the DL warm-up, L43D the multimodal sequel.
+This was the 11-685 Introduction to Deep Learning final project (Spring 2025), a four-person team of CMU architecture/computational-design students. I am first author on the writeup. Three of us worked together again in Fall 2025 on [CAD Autocomplete](/work/l43d-cad-mllm).
 
 ## Problem & framing
 
@@ -216,7 +217,7 @@ We report **bidirectional Chamfer Distance (CD)** between predicted and ground-t
 | Min CD | 0.075 |
 | Max CD | 0.429 |
 
-Against reference models (lower CD is better) — 3T3D is competitive with the closest baseline but well short of dedicated single-image reconstructors:
+Against reference models (lower CD is better) — 3T3D beats One-2-3-45 and trails the other four, which are dedicated single-image reconstructors:
 
 | Model | CD |
 |---|---|
@@ -237,7 +238,6 @@ An analysis of CD vs ground-truth mesh complexity showed mean CD *decreasing* as
 - What didn't work yet: the richer normal-map + SDF encoding was harder to learn than binary occupancy; the model trains slowly. The writeup is candid that architecture refinement, hyperparameter optimization, and longer training are the open work — this was a course project under a hard deadline, not a finished system.
 - Reusable dataset pipeline: SDXL → TripoSR → rendered views → Informative Drawings edge maps → triplane targets is a repeatable recipe for building paired sketch/mesh corpora when none exist.
 - Published dataset on Google Drive; final writeup PDF (`/assets/3t3d-vit-2d-to-3d/3t3d_writeup.pdf`); final presentation on [YouTube](https://www.youtube.com/watch?v=DEXX0CsDG4U).
-- Flagship portfolio piece — my most substantial ML-systems work alongside [[2025-Fall--l43d-cad-mllm|L43D CAD-MLLM]]; the two share 3/4 team members and continue the same "designer-facing generative 3D" thread.
 
 ## My contribution
 
@@ -245,9 +245,9 @@ Four-person team, flat structure (no group lead). I am **first author on the wri
 
 - Dataset provisioning & management — built and shared the paired sketch/mesh corpus, provisioned the Google Drive folders the team trained from.
 - Literature review — surveyed the sketch-to-3D and triplane landscape (CLIP, TripoSR, DINOv2, pix2pix3D, Neural Field Diffusion) to select the encoder backbone, 3D representation, and baselines.
-- Experiment tracking and the technical writeup (the team's "Overleaf master").
+- Experiment tracking and the technical writeup.
 
-The other three (Graham Felton, Chia Hui Yen, Karthick Raja) drove much of the model/decoder engineering and the training runs. Note: not all GitHub commits attribute to my `chentianle1117` username — Colab sessions often committed under alternate identities.
+The other three (Graham Felton, Chia Hui Yen, Karthick Raja) drove much of the model/decoder engineering and the training runs.
 
 ## Reference lineage
 
@@ -264,31 +264,11 @@ The other three (Graham Felton, Chia Hui Yen, Karthick Raja) drove much of the m
 | [Hunyuan3D-2](https://github.com/Tencent/Hunyuan3D-2) | Considered |
 | [TriplaneGaussian](https://github.com/VAST-AI-Research/TriplaneGaussian) | Considered |
 
-## Artifacts in vault
-
-Under `Portfolio//assets/3t3d-vit-2d-to-3d/`:
-
-| File | Size | Purpose |
-|---|---|---|
-| `3t3d_writeup.pdf` | 1.8 MB | Final project writeup (pulled from repo `/img/`) |
-| `project_notebook.ipynb` | 5.1 MB | Final project notebook (from team WhatsApp) |
-| `dev_triplane.ipynb` | 1.7 MB | Triplane representation development notebook |
-| `dev_with_validation.ipynb` | 2.9 MB | Training + validation notebook |
-| `arch_diagram.jpg`, `fusion_diagram.jpg`, `decoder_diagram.jpg` | — | Architecture figures |
-| `dataset_creation1.jpg`, `data_sketch.png`, `data_3d.png` | — | Dataset pipeline + samples |
-| `val_train_loss.png` | — | Wandb training curves |
-| `comparison.jpg` | — | Model output vs ground truth |
-
 ## Links
 
-- [GitHub: chentianle1117/3T3D](https://github.com/chentianle1117/3T3D) — David's personal fork (primary link for portfolio; preserves the project under his name)
-- [GitHub: 1gfelton/3T3D](https://github.com/1gfelton/3T3D) — upstream canonical public repo on Graham's account (READMEd, polished for public use, writeup PDF)
-- [GitHub: 11-685-Team-52/3Ts-Model-for-Architectural-design-process](https://github.com/11-685-Team-52/3Ts-Model-for-Architectural-design-process) — team's shared working repo with 3 notebooks: `3_2d_to_3d_w_validation+dataaug_2504.ipynb` (29 MB, late-iteration data-augmentation version), `ImageGEN-Chia.ipynb` (1.1 MB — Chia's dataset pipeline), `triplane_encoder_decoder.ipynb` (74 KB)
+- [GitHub: chentianle1117/3T3D](https://github.com/chentianle1117/3T3D) — my fork
+- [GitHub: 1gfelton/3T3D](https://github.com/1gfelton/3T3D) — main team repo
+- [GitHub: 11-685-Team-52/3Ts-Model-for-Architectural-design-process](https://github.com/11-685-Team-52/3Ts-Model-for-Architectural-design-process) — working notebooks
 - [Final video presentation (YouTube)](https://www.youtube.com/watch?v=DEXX0CsDG4U)
 - [Public dataset (Google Drive)](https://drive.google.com/drive/folders/1jQuu2hA1_R0IRaaHouJ5B9rVDO61THqD)
-- Final writeup PDF (in vault): `/assets/3t3d-vit-2d-to-3d/3t3d_writeup.pdf`
-- Overleaf report source: https://www.overleaf.com/project/680ad1d4af18bc319d37a756
-
-## Related cards
-
-- [[2025-Fall--l43d-cad-mllm]] — same core trio (David + Chia + Karthick) + Yizhuo Di, extending the generative-3D arc into multimodal CAD
+- [Final writeup (PDF)](/assets/3t3d-vit-2d-to-3d/3t3d_writeup.pdf)

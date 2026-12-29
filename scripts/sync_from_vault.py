@@ -32,6 +32,8 @@ import shutil
 import sys
 from pathlib import Path
 
+from public_notes_filter import clean_body, is_retired
+
 # ---------------------------------------------------------------------------
 # Paths
 
@@ -265,7 +267,7 @@ def sync(dry_run: bool = False) -> int:
             continue
 
         # Rewrite paths in body and frontmatter
-        rewritten_body = rewrite_asset_paths(body, slug)
+        rewritten_body = clean_body(rewrite_asset_paths(body, slug))
         rewritten_fm = rewrite_asset_paths(fm_raw, slug)
 
         # If we have curated lines for this slug, strip the same-keyed lines
@@ -327,6 +329,8 @@ def sync(dry_run: bool = False) -> int:
                     if not src_file.is_file():
                         continue
                     if src_file.name.startswith("."):
+                        continue
+                    if is_retired(src_file):
                         continue
                     target = dest / src_file.name
                     if target.exists() and target.stat().st_size == src_file.stat().st_size:

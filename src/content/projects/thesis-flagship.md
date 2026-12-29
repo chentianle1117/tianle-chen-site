@@ -49,19 +49,17 @@ tags:
 - footwear-design
 - clip
 - multi-user-study
-- sigradi-2026
 - zappos50k
 - computational-design
 title: 'MSCD Thesis — AI-Augmented Footwear Design: Tools, Agency, and the Shape of
   Designer-AI Collaboration'
 tool_artifact: '[[2025-Fall--semantic-canvas-thesis-tool]]'
 type: portfolio-project
-venue_target: SIGRADI 2026 (abstract submitted)
 video_proposal: /assets/thesis-flagship/proposal-presentation.mp4
 year: 2026
 ---
 
-> Three-semester thesis project investigating **how generative AI should integrate into expert design workflows**, with footwear design as the domain. The research artifact is [[2025-Fall--semantic-canvas-thesis-tool|Semantic Canvas]] — an interactive latent-space design tool. The argument unfolds across a multi-user study, a production deployment, and chapters in active revision.
+> Three-semester thesis project investigating **how generative AI should integrate into expert design workflows**, with footwear design as the domain. The research artifact is Semantic Canvas — an interactive latent-space design tool. The argument unfolds across a multi-user study, a production deployment, and chapters in active revision.
 
 ![worldmaking diagram](/assets/thesis-flagship/pre-thesis-II-A1_Worldmaking_Diagram_DavidChen.png)
 
@@ -72,11 +70,11 @@ The work runs across the CMU MSCD (Master of Science in Computational Design) se
 - Spring 2025 — **Pre-Thesis I (48-715)**: territory mapping, game plan, annotated bibliography, gap analysis. 11 PDFs.
 - Fall 2025 — **Pre-Thesis II (48-716)**: research questions, reference models, A1–A11 progression, proposal draft (A11). **29 PDFs.**
 - Fall 2025 — **Thesis Demo (48-716 deliverable)**: proposal presentation delivered 2025-12-03 (103 MB video). Tool deployed on Railway.
-- Spring 2026 — **Thesis / Project (48-769, 36 units)**: refinement stage; user study executed; thesis body in overleaf; SIGRADI 2026 abstract submitted.
+- Spring 2026 — **Thesis / Project (48-769, 36 units)**: refinement stage; user study executed; thesis body in overleaf.
 
 ## The research artifact: Semantic Canvas
 
-See **[[2025-Fall--semantic-canvas-thesis-tool|Semantic Canvas card]]** for full technical detail. Summary: React+FastAPI app deployed on Railway, uses Jina CLIP v2 for user-defined semantic axes, fal.ai for generation, Gemini as a passive observer, multi-user study mode with JSONL event logging per participant. Repo: [chentianle1117/Semantic_Canvas](https://github.com/chentianle1117/Semantic_Canvas).
+See **Semantic Canvas card** for full technical detail. Summary: React+FastAPI app deployed on Railway, uses Jina CLIP v2 for user-defined semantic axes, fal.ai for generation, Gemini as a passive observer, multi-user study mode with JSONL event logging per participant. Repo: [chentianle1117/Semantic_Canvas](https://github.com/chentianle1117/Semantic_Canvas).
 
 The tool is both the instrument (how the study collects data) and the artifact (what the thesis proposes as a better design interaction).
 
@@ -115,7 +113,6 @@ From `Thesis_Writeup/chapters/` and overleaf:
 
 ## Deliverables + venues
 
-- **SIGRADI 2026** — abstract submitted (see `Thesis_Material/sigradi2026_abstract.md`, 5.1 KB)
 - **Public research tool** — Semantic Canvas repo on GitHub, deployable to any Railway
 - **Thesis defense** — Spring 2026 (materials in `Thesis/post_thesis/`, `Thesis/presentation/`)
 - **Thesis proposal presentation** — 103 MB video, 2025-12-03
@@ -157,22 +154,7 @@ Visual synthesis: territory map (4 versions — JPG, PDF, AI). Foundational refe
 
 ## Links
 
-- **Tool:** [[2025-Fall--semantic-canvas-thesis-tool]] + [GitHub](https://github.com/chentianle1117/Semantic_Canvas)
+- **Tool:** semantic canvas thesis tool + [GitHub](https://github.com/chentianle1117/Semantic_Canvas)
 - Local paths:
-  - Writeup: `W:\CMU_Academics\2025 Fall\Thesis\Thesis_Writeup\`
   - Overleaf source: `Thesis_Writeup/overleaf/thesis_body.tex`
   - Study materials: `Thesis Demo\Thesis_Material\`
-  - Pre-Thesis I: `W:\CMU_Academics\2025 Spring\Pre-thesis I\`
-  - Pre-Thesis II: `W:\CMU_Academics\2025 Fall\Pre-thesis II\`
-- Proposal video (not in vault — 103 MB): `Thesis Demo\Proposal Final Presentation 1204.mp4`
-
-## Related cards
-
-- [[2025-Fall--semantic-canvas-thesis-tool]] — the tool that carries the argument
-- [[2025-Spring--live-ai-feedback-design-assistant]] — earlier AI-as-observer prototype
-- [[2025-Fall--l43d-cad-mllm]] — parallel generative-3D research with a different AI-role framing (LLM-as-generator, not observer)
-- [[2025-Spring--3t3d-vit-2d-to-3d]] — parallel sketch-to-3D research with same core ML team
-
----
-
-*Card built 2026-04-23 from Pre-Thesis I/II PDF trail, overleaf writeup, Thesis_Material analysis, and Semantic Canvas deployment. Add thesis committee names + SIGRADI accept/reject + final defense date when confirmed.*

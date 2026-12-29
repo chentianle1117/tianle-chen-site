@@ -59,7 +59,7 @@ status: ready
 summary: Helps career-changers see where their existing skills meet real demand by
   visualizing cross-disciplinary tech and design job-market data — skill demands,
   salary trends, and geographic distributions in one interactive dashboard. Built
-  with Svelte + D3 over live job postings.
+  with Svelte + D3 over 4,725 job postings from 2023.
 tags:
 - d3
 - svelte
@@ -193,4 +193,3 @@ Built for 05-619 Data Visualization, Fall 2024 — SvelteKit, D3 v7, LinkedIn 20
 - **[Live demo](/apps/skill-bridge/)**
 - [GitHub repo](https://github.com/chentianle1117/Skill-Bridge-DataVis)
 - [Notion page (full findings + all figures)](https://www.notion.so/chentianle1117/Skill-Bridge-Data-Visualization-Interface-16a33d12d95a804f89f2cb345dac1b3d)
-- Local: `W:\CMU_Academics\Fall 2024 CMU\Data Visualization\Skill-Bridge-DataVis\`

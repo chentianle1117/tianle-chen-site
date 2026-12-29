@@ -69,13 +69,8 @@ These are laid out across zones — intensive soil planting, a hydroponics green
 
 The structural strategy carries the extra weight of the water-holding canopy on an elevated platform that transfers load to the lower load-bearing walls, with a combined system of **cable-net and load-bearing columns** stabilizing both the membrane and the planters. For the Houston climate, a layer of removable vertical membrane partitions controls airflow and radiation exposure across the rooftop, cutting the excess summer heat that builds along the sun-facing edges of the roof. The effect was tested with a Grasshopper Ladybug radiation study comparing the roof with and without the partitions over a 24-hour summer cycle.
 
-Independent research at Rice University, 2021–2024, advised by Prof. Juan Jose Castellon as part of the broader CNT-fiber experimental-models lab. Companion to the [[2021-2024-Rice--fiber-based-pavilion|Fiber-based Pavilion]] — both share the parametric form-finding vocabulary, with the pavilion extending the membrane logic into a fabricated full-scale prototype.
+Independent research at Rice University, 2021–2024, advised by Prof. Juan Jose Castellon as part of the broader CNT-fiber experimental-models lab. Companion to the Fiber-based Pavilion — both share the parametric form-finding vocabulary, with the pavilion extending the membrane logic into a fabricated full-scale prototype.
 
 ## Links
 
 - [Notion page](https://www.notion.so/chentianle1117/Membrane-Parametric-Form-finding-16933d12d95a81c1acdeef0748c37bc9)
-
-## Related cards
-
-- [[2021-2024-Rice--fiber-based-pavilion]] — parallel Rice research, same form-finding vocabulary
-- [[2025-Spring--generative-urbanism]] — Rice architecture studio work

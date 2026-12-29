@@ -35,9 +35,21 @@ const work = workCollection
 // Round-7 Phase D: ALL published work projects on the home page (not a 6/10
 // subset). The scatter is the visual nav; the compact list below is the
 // categorical browse. Both surfaces show all published work projects.
-const featured = work;
+// The thesis leads; the rest keep the order above.
+const LEAD_ORDER = ["semantic-canvas", "3t3d-vit-2d-to-3d", "l43d-cad-mllm"];
+const leadRank = (p: any) => {
+  const i = LEAD_ORDER.indexOf(p.slug ?? p.data.slug);
+  return i === -1 ? LEAD_ORDER.length : i;
+};
+const featured = [...work].sort((a, b) => leadRank(a) - leadRank(b));
 const totalCount = pc.work;
 const workYearRange = `${pcYears.work.min}—${pcYears.work.max}`;
+const allYearRange = `${Math.min(pcYears.work.min, pcYears.arch.min)}—${Math.max(pcYears.work.max, pcYears.arch.max)}`;
+
+// Three projects sit above the map so a visitor sees real work on the first
+// scroll; three more follow it.
+const LEAD_COUNT = 3;
+const HOME_COUNT = 6;
 
 // Thesis teaser data
 const thesis: any = await getEntry("projects", "semantic-canvas");
@@ -87,26 +99,29 @@ const thesisPoster =
         <p
           style="font-family: theme(fontFamily.sans); font-size: var(--step-0); font-weight: 350; line-height: 1.55; color: rgb(var(--text-secondary)); max-width: 56ch; margin-top: 0.85rem;"
         >
-          Vision-based AI tools at the seam of generative ML and the design process. Hover any tile in the scatter below to read its summary; click to open the case study.
+          I build AI tools for designers, and trained as an architect first. Three projects to start with, then a map of all of them.
         </p>
       </div>
 
       {/* Right counterweight — only shown >=1280. Reads as an editorial
-          legend / table-of-contents for the scatter below. */}
+          table of contents for the page. */}
       <aside class="home-intro-aside" aria-hidden="true">
-        <p class="mono-label" style="color: rgb(var(--text-mono)); margin-bottom: 0.75rem;">↓ EXPLORE</p>
+        <p class="mono-label" style="color: rgb(var(--text-mono)); margin-bottom: 0.75rem;">ON THIS PAGE</p>
         <ul style="list-style: none; padding: 0; margin: 0; font-family: theme(fontFamily.mono); font-size: var(--step--1); line-height: 1.85; color: rgb(var(--text-secondary)); letter-spacing: 0.06em;">
-          <li><span style="color: rgb(var(--text-mono));">01 ·</span> SEMANTIC · UMAP · PCA · TIMELINE</li>
-          <li><span style="color: rgb(var(--text-mono));">02 ·</span> PICK X / Y AXIS · 4 PRESETS</li>
-          <li><span style="color: rgb(var(--text-mono));">03 ·</span> HOVER TILE · OPEN PROJECT</li>
-          <li><span style="color: rgb(var(--text-mono));">04 ·</span> {String(pc.work).padStart(2, "0")} WORK · {String(pc.arch).padStart(2, "0")} ARCH · {workYearRange}</li>
+          <li><span style="color: rgb(var(--text-mono));">01 ·</span> THREE PROJECTS</li>
+          <li><span style="color: rgb(var(--text-mono));">02 ·</span> A MAP OF THEM ALL</li>
+          <li><span style="color: rgb(var(--text-mono));">03 ·</span> THESIS · ARCHITECTURE · ABOUT</li>
+          <li><span style="color: rgb(var(--text-mono));">04 ·</span> {String(pc.work).padStart(2, "0")} WORK · {String(pc.arch).padStart(2, "0")} ARCH · {allYearRange}</li>
         </ul>
-        <p style="font-family: theme(fontFamily.mono); font-size: var(--step--1); margin-top: 1.25rem; color: rgb(var(--text-mono)); letter-spacing: 0.10em;">
-          <span aria-hidden="true">↓</span> SCROLL TO THE SCATTER
-        </p>
       </aside>
     </div>
-    <div class="mb-6 md:mb-8"></div>
+    <div class="container-display pt-2 pb-12 md:pb-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
+        {featured.slice(0, LEAD_COUNT).map((project) => (
+          <ProjectCard project={project} eager />
+        ))}
+      </div>
+    </div>
     <HeroNavigator client:visible />
     <style>
       .home-intro-grid {
@@ -132,7 +147,7 @@ const thesisPoster =
 
   {/* ============ SELECTED WORK ============ */}
   <section class="zone-raised">
-    <SectionBreak number="01" label="SELECTED WORK" />
+    <SectionBreak number="01" label="MORE WORK" />
 
     <div class="container-display py-12" aria-labelledby="selected-work">
     <div class="flex items-baseline justify-between flex-wrap gap-4 mb-8">
@@ -140,10 +155,10 @@ const thesisPoster =
         id="selected-work"
         style="font-family: theme(fontFamily.display); font-size: var(--step-3); font-weight: 380; line-height: 1.1; letter-spacing: -0.01em; color: rgb(var(--text-primary));"
       >
-        Selected work
+        More work
       </h2>
       <p class="mono-label">
-        {String(featured.length).padStart(2, "0")} of {String(totalCount).padStart(2, "0")} · {workYearRange}
+        {String(HOME_COUNT).padStart(2, "0")} of {String(totalCount).padStart(2, "0")} · {workYearRange}
       </p>
     </div>
 
@@ -153,8 +168,8 @@ const thesisPoster =
         whose bucket names no longer matched the 4-domain taxonomy, so it
         rendered zero rows — the "empty section" bug.) */}
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-12">
-      {featured.slice(0, 6).map((project, i) => (
-        <ProjectCard project={project} eager={i < 3} />
+      {featured.slice(LEAD_COUNT, HOME_COUNT).map((project) => (
+        <ProjectCard project={project} />
       ))}
     </div>
 
@@ -251,7 +266,7 @@ const thesisPoster =
       </p>
       <p class="mb-8" style="color: rgb(var(--text-secondary)); line-height: 1.65;">
         The computational-design pieces (parametric pavilion, membrane
-        form-finding, generative urbanism, robotic wire-bending) live under
+        form-finding, generative urbanism, wire bending) live under
         <a href="/work" style="color: rgb(var(--accent-rgb)); text-decoration: underline; text-underline-offset: 4px;">Projects</a> &mdash; they are computation, not built architecture.
       </p>
       <a href="/architecture" class="btn-ghost mono-label" style="display: inline-flex; align-items: center; gap: 0.5rem;">
@@ -275,10 +290,10 @@ const thesisPoster =
       Designer turned engineer.
     </h2>
     <p class="mb-5" style="color: rgb(var(--text-secondary)); line-height: 1.65;">
-      I work as an AI/ML Engineer at HILOS Studio in Portland, where I own an AI design assistant for footwear designers and the agent behaviour of a 3D design studio. My MSCD thesis at Carnegie Mellon — Semantic Canvas, an interactive latent-space tool for AI-augmented footwear design — was completed in May 2026.
+      I am an AI/ML Engineer at HILOS Studio in Portland, working on AI design tools for footwear designers. My MSCD thesis at Carnegie Mellon — Semantic Canvas, an interactive latent-space tool for AI-augmented footwear design — was completed in May 2026.
     </p>
     <p class="mb-8" style="color: rgb(var(--text-secondary)); line-height: 1.65;">
-      Before CMU, I trained as an architect at Rice — parametric form-finding, ceramic hollow columns published at IASS 2024, and four years of studio work across NBBJ Los Angeles, EID, Pure Architect, and ECADI. Architecture taught me to design for systems, not screens; ML lets me build them.
+      Before CMU, I trained as an architect at Rice — parametric form-finding, ceramic hollow columns published at IASS 2024, a year as a junior designer at NBBJ in Los Angeles, and earlier internships at EID, Pure Architect, and ECADI. Architecture taught me to design for systems, not screens; ML lets me build them.
     </p>
     <a href="/about" class="btn-ghost mono-label" style="display: inline-flex; align-items: center; gap: 0.5rem;">
       Read more

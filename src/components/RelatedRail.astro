@@ -21,10 +21,13 @@ if (relatedSlugs && relatedSlugs.length > 0) {
 if (related.length < 3) {
   const need = 3 - related.length;
   const have = new Set(related.map((p) => ((p as any).slug ?? p.data.slug)));
-  have.add(currentSlug);
   const auto = findRelated(
     currentSlug,
-    all.filter((p) => !have.has(((p as any).slug ?? p.data.slug))),
+    // findRelated needs the current project in the list to compare against.
+    all.filter((p) => {
+      const s = (p as any).slug ?? p.data.slug;
+      return s === currentSlug || !have.has(s);
+    }),
     need,
   );
   related = [...related, ...auto];

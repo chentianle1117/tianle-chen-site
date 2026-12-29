@@ -138,8 +138,3 @@ As the research assistant on this study I built the Grasshopper-and-Fologram sid
 ## Links
 
 - [Notion page](https://www.notion.so/chentianle1117/Wire-bending-Parametric-Workflow-with-Mixed-Reality-16933d12d95a818eafdad039f5f65990)
-- Local: `W:\CMU_Academics\Fall 2024 CMU\Fologram Research\`
-
-## Related cards
-
-- [[2024-Fall--synthetic-texture-deterioration]] — parallel 48-736 Independent Study work

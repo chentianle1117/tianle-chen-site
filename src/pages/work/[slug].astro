@@ -66,7 +66,25 @@ const localVideo: string | undefined = rawVideo && /\.(mp4|webm|mov)$/i.test(raw
 const heroEmbedUrl: string | undefined = rawVideo && isEmbedUrl(rawVideo) ? rawVideo : undefined;
 const heroEmbedSrc: string | null = heroEmbedUrl ? toEmbedSrc(heroEmbedUrl) : null;
 
+// Light mp4 copy of a GIF hero, when one exists (see ProjectCard).
+const heroSlug = (project as any).slug ?? data.slug ?? project.id?.replace(/\.md$/, "");
+const lightHeroVideo: string | undefined =
+  gifHero && publicFileExists(`/assets/${heroSlug}/card.mp4`)
+    ? `/assets/${heroSlug}/card.mp4`
+    : undefined;
+
 const videoProposal: string | undefined = dataAny.video_proposal;
+
+// Demo videos named in frontmatter, for the LINKS block in the rail.
+const videoLinks: { href: string; label: string }[] = [
+  dataAny.live_video,
+  dataAny.video_iter1,
+  dataAny.video_iter2,
+  dataAny.video_canopy,
+  heroEmbedUrl ? undefined : rawVideo,
+]
+  .filter((u): u is string => typeof u === "string" && isEmbedUrl(u))
+  .map((href, i, all) => ({ href, label: all.length > 1 ? `VIDEO ${i + 1}` : "VIDEO" }));
 
 // Lead paragraph: prefer summary if present.
 const lead: string | undefined = dataAny.summary || dataAny.lead || undefined;
@@ -143,7 +161,7 @@ const projectStructuredData = {
     class="relative w-full overflow-hidden zone-base"
     style="height: 60vh; min-height: 480px; border-bottom: 1px solid rgb(var(--surface-border));"
   >
-    {gifHero && publicFileExists(gifHero) ? (
+    {gifHero && !lightHeroVideo && publicFileExists(gifHero) ? (
       <img
         src={gifHero}
         alt={data.title}
@@ -152,7 +170,7 @@ const projectStructuredData = {
         class="absolute inset-0 w-full h-full object-cover"
         transition:name={`hero-${slugVal}`}
       />
-    ) : localVideo ? (
+    ) : lightHeroVideo || localVideo ? (
       <video
         autoplay
         muted
@@ -160,7 +178,8 @@ const projectStructuredData = {
         playsinline
         class="absolute inset-0 w-full h-full object-cover"
         transition:name={`hero-${slugVal}`}
-        src={localVideo}
+        src={lightHeroVideo ?? localVideo}
+        poster={lightHeroVideo ? `/assets/${slugVal}/card.jpg` : undefined}
       />
     ) : heroEmbedSrc ? (
       <div class="absolute inset-0 w-full h-full" style="background: rgb(var(--surface-bg));" transition:name={`hero-${slugVal}`}>
@@ -316,7 +335,7 @@ const projectStructuredData = {
         </div>
 
         {/* — Links — */}
-        {(data.live_url || data.github_url || data.notion_url || data.publication_url) && (
+        {(data.live_url || data.github_url || data.notion_url || data.publication_url || videoLinks.length > 0) && (
           <div class="space-y-1.5 pt-3" style="border-top: 1px solid rgb(var(--surface-border));">
             <div class="mono-label" style="color: rgb(var(--text-mono)); opacity: 0.6;">LINKS</div>
             {data.live_url && (
@@ -331,6 +350,12 @@ const projectStructuredData = {
                 CODE ↗
               </a>
             )}
+            {videoLinks.map((v) => (
+              <a href={v.href} target="_blank" rel="noopener noreferrer"
+                 class="block mono-label hover:text-[rgb(var(--accent-rgb))] transition-colors">
+                {v.label} ↗
+              </a>
+            ))}
             {data.publication_url && (
               <a href={data.publication_url} target="_blank" rel="noopener noreferrer"
                  class="block mono-label hover:text-[rgb(var(--accent-rgb))] transition-colors">

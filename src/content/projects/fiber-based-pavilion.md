@@ -179,8 +179,3 @@ Canopy video: [youtube.com/watch?v=ne-7-3s7RPQ](https://www.youtube.com/watch?v=
 - [Notion page (full process documentation)](https://www.notion.so/chentianle1117/Fiber-based-Experimental-Models-Parametric-Pavilion-with-Topological-Column-and-Kinematic-Canopy-16933d12d95a81b8af48f62d152c3998)
 - [YouTube — robotic column fabrication](https://www.youtube.com/watch?v=ATiN7TGZwvQ)
 - [YouTube — kinematic canopy form-finding](https://www.youtube.com/watch?v=ne-7-3s7RPQ)
-
-## Related cards
-
-- [[2021-2024-Rice--membrane-form-finding]] — parallel Rice parametric studio work
-- [[2025-Spring--generative-urbanism]] — Rice architecture studio work

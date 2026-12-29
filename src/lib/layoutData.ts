@@ -7,6 +7,8 @@
 
 export type EmbeddingModel = "open-clip-vit-l-14" | "jina-clip-v2";
 
+import { cardCopyFor } from "./cardCopy";
+
 export interface ProjectEmbedding {
   slug: string;
   title: string;
@@ -98,6 +100,9 @@ export async function loadLayoutData(): Promise<LayoutDataBundle> {
       fetchJSON<LayoutsBundle>(LAYOUTS_URL),
       fetchJSON<ProjectMediaBundle>(MEDIA_URL).catch(() => ({}) as ProjectMediaBundle),
     ]);
+    // The data file can lag behind the site. Projects without card copy have no
+    // public page, so leave them off the map instead of linking to a 404.
+    embeddings.projects = embeddings.projects.filter((p) => cardCopyFor(p.slug));
     return { embeddings, layouts, media };
   } catch (err) {
     if (err instanceof LayoutDataError) throw err;

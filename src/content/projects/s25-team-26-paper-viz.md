@@ -91,12 +91,3 @@ The Sprint 1 planning documents are the most detailed surviving artifact: team r
 ## Links
 
 *Source repository not currently public.*
-
-## Related cards
-
-- [[2024-Fall--skill-bridge-datavis]] — David's prior data-viz team project (same David-plus-partner pattern, different domain)
-- [[2025-Fall--semantic-canvas-thesis-tool]] — thematic sibling (both are "flatten → spatialize" visualizations)
-
----
-
-*Card built 2026-04-23 from Explore agent Spring 2025 scan. Status marked `draft` pending David's confirmation that this project shipped. If it did, add final demo URL + screenshots.*
